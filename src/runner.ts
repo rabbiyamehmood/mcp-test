@@ -86,7 +86,7 @@ class TestRunner {
   private async executeStep(page: any, step: TestStep) {
     switch (step.action) {
       case "navigate":
-        await page.goto(step.url, { waitUntil: "networkidle" });
+        await page.goto(step.url, { waitUntil: "load", timeout: 30000 });
         break;
       case "click":
         await page.click(step.selector);

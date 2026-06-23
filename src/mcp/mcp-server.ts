@@ -230,7 +230,7 @@ export class McpTestServer {
 
   private async handleNavigate(args: any) {
     const page = await this.getPage();
-    await page.goto(args.url, { waitUntil: "networkidle", timeout: this.settings.browser.timeout });
+    await page.goto(args.url, { waitUntil: "load", timeout: this.settings.browser.timeout });
     logger.info(`Navigated to ${args.url}`);
     return { content: [{ type: "text", text: `Navigated to ${args.url}` }] };
   }
