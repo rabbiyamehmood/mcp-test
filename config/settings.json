@@ -1,0 +1,67 @@
+{
+  "project": "MCP Test Automation Framework",
+  "version": "2.0.0",
+
+  "ai": {
+    "provider": "auto",
+    "models": {
+      "claude": {
+        "apiKeyEnvVar": "ANTHROPIC_API_KEY",
+        "model": "claude-sonnet-4-20250514",
+        "maxTokens": 4096,
+        "temperature": 0.2
+      },
+      "deepseek": {
+        "apiKeyEnvVar": "DEEPSEEK_API_KEY",
+        "model": "deepseek-chat",
+        "maxTokens": 4096,
+        "temperature": 0.2
+      }
+    }
+  },
+
+  "browser": {
+    "headless": false,
+    "slowMo": 100,
+    "viewport": { "width": 1280, "height": 720 },
+    "timeout": 30000,
+    "defaultBrowser": "chromium"
+  },
+
+  "selfHealing": {
+    "enabled": true,
+    "maxRetries": 3,
+    "alternativeStrategies": [
+      "role",
+      "text",
+      "placeholder",
+      "label",
+      "testId",
+      "css",
+      "xpath",
+      "aria-label"
+    ],
+    "screenshotOnHeal": true,
+    "logHealingActions": true
+  },
+
+  "github": {
+    "autoCheckin": true,
+    "remoteUrl": "https://github.com/rabbiyamehmood/mcp-test.git",
+    "branchPrefix": "test-run/",
+    "commitMessageTemplate": "[AUTO] {testName} - {status} @ {timestamp}",
+    "checkinOnFailure": true,
+    "filesToTrack": [
+      "src/tests/**",
+      "logs/**",
+      "config/**"
+    ]
+  },
+
+  "logging": {
+    "level": "debug",
+    "outputDir": "./logs",
+    "screenshotOnFailure": true,
+    "screenshotOnHeal": true
+  }
+}
