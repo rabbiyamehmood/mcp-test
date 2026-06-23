@@ -7,7 +7,7 @@
     "test": "node dist/runner.js",
     "build": "tsc",
     "dev": "tsx src/runner.ts",
-    "mcp-server": "tsx src/mcp-server.ts"
+    "mcp-server": "tsx src/mcp-server-entry.ts"
   },
   "dependencies": {
     "playwright": "^1.52.0",

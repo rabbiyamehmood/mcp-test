@@ -116,8 +116,22 @@ class TestRunner {
 // ── Run if executed directly ──
 const isMain = process.argv[1]?.endsWith("runner.ts") || process.argv[1]?.endsWith("runner.js");
 if (isMain) {
+  // Choose test based on command line argument
+  const testArg = process.argv[2]?.toLowerCase();
+  let selectedTest = googleSearchTest;
+  
+  if (testArg === "sauce" || testArg === "cart" || testArg === "addtocart") {
+    const { addToCartTest } = await import("./tests/sauce-demo.js");
+    selectedTest = addToCartTest;
+    logger.info("🛒 Selected: Sauce Demo - Add to Cart test");
+  } else if (testArg === "multi") {
+    const { multiItemCartTest } = await import("./tests/sauce-demo.js");
+    selectedTest = multiItemCartTest;
+    logger.info("🛒 Selected: Sauce Demo - Multi-Item test");
+  }
+
   const runner = new TestRunner();
-  runner.run(googleSearchTest).catch((err) => {
+  runner.run(selectedTest).catch((err) => {
     logger.error("Runner failed:", err);
     process.exit(1);
   });
